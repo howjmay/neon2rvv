@@ -5135,12 +5135,16 @@ FORCE_INLINE int16x8_t vshlq_s16(int16x8_t a, int16x8_t b) {
 }
 
 FORCE_INLINE int32x4_t vshlq_s32(int32x4_t a, int32x4_t b) {
-  // implementation only works within defined range 'b' in [0, 31]
   vbool32_t positive_mask = __riscv_vmsgt_vx_i32m1_b32(b, 0, 4);
+  vbool32_t shl_oob_mask = __riscv_vmsge_vx_i32m1_b32(b, 32, 4);
+  vbool32_t shr_oob_mask = __riscv_vmsle_vx_i32m1_b32(b, -32, 4);
   vint32m1_t shl = __riscv_vsll_vv_i32m1(a, __riscv_vreinterpret_v_i32m1_u32m1(b), 4);
+  shl = __riscv_vmerge_vxm_i32m1(shl, 0, shl_oob_mask, 4);
   vint64m2_t a_ext = __riscv_vsext_vf2_i64m2(a, 4);
   vint32m1_t b_neg = __riscv_vneg_v_i32m1(b, 4);
   vint32m1_t shr = __riscv_vnclip_wv_i32m1(a_ext, __riscv_vreinterpret_v_i32m1_u32m1(b_neg), __RISCV_VXRM_RDN, 4);
+  vint32m1_t shr_sat = __riscv_vsra_vx_i32m1(a, 31, 4);
+  shr = __riscv_vmerge_vvm_i32m1(shr, shr_sat, shr_oob_mask, 4);
   return __riscv_vmerge_vvm_i32m1(shr, shl, positive_mask, 4);
 }
 
@@ -8478,7 +8482,11 @@ FORCE_INLINE float32x2_t vcvt_f32_u32(uint32x2_t a) { return __riscv_vfcvt_f_xu_
 
 FORCE_INLINE uint32x2_t vcvt_u32_f32(float32x2_t a) { return __riscv_vfcvt_rtz_xu_f_v_u32m1(a, 2); }
 
-FORCE_INLINE int32x4_t vcvtq_s32_f32(float32x4_t a) { return __riscv_vfcvt_rtz_x_f_v_i32m1(a, 4); }
+FORCE_INLINE int32x4_t vcvtq_s32_f32(float32x4_t a) {
+  vbool32_t nan_mask = __riscv_vmfne_vv_f32m1_b32(a, a, 4);
+  vint32m1_t res = __riscv_vfcvt_rtz_x_f_v_i32m1(a, 4);
+  return __riscv_vmerge_vxm_i32m1(res, 0, nan_mask, 4);
+}
 
 FORCE_INLINE float32x4_t vcvtq_f32_s32(int32x4_t a) { return __riscv_vfcvt_f_x_v_f32m1(a, 4); }
 
