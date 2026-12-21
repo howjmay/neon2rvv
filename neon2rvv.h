@@ -8992,7 +8992,7 @@ FORCE_INLINE int8x8_t vtbl3_s8(int8x8x3_t a, int8x8_t b) {
   vint8m2_t table = __riscv_vslideup_vx_i8m2(table12, table34, 16, 32);
   vint8m1_t gather = __riscv_vlmul_trunc_v_i8m2_i8m1(
       __riscv_vrgather_vv_i8m2(table, __riscv_vlmul_ext_v_u8m1_u8m2(__riscv_vreinterpret_v_i8m1_u8m1(b)), 8));
-  vbool8_t mask = __riscv_vmsge_vx_i8m1_b8(b, 24, 8);
+  vbool8_t mask = __riscv_vmsgeu_vx_u8m1_b8(__riscv_vreinterpret_v_i8m1_u8m1(b), 24, 8);
   return __riscv_vmerge_vxm_i8m1(gather, 0, mask, 8);
 }
 
@@ -9021,7 +9021,7 @@ FORCE_INLINE int8x8_t vtbl4_s8(int8x8x4_t a, int8x8_t b) {
   vint8m2_t table = __riscv_vslideup_vx_i8m2(table12, table34, 16, 32);
   vint8m1_t gather = __riscv_vlmul_trunc_v_i8m2_i8m1(
       __riscv_vrgather_vv_i8m2(table, __riscv_vlmul_ext_v_u8m1_u8m2(__riscv_vreinterpret_v_i8m1_u8m1(b)), 8));
-  vbool8_t mask = __riscv_vmsge_vx_i8m1_b8(b, 32, 8);
+  vbool8_t mask = __riscv_vmsgeu_vx_u8m1_b8(__riscv_vreinterpret_v_i8m1_u8m1(b), 32, 8);
   return __riscv_vmerge_vxm_i8m1(gather, 0, mask, 8);
 }
 
