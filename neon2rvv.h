@@ -1696,11 +1696,19 @@ FORCE_INLINE float64_t vfmsd_laneq_f64(float64_t a, float64_t b, float64x2_t v, 
 }
 
 FORCE_INLINE float32x2_t vrndn_f32(float32x2_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RNE, 2), 2);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 2);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 2);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RNE, 2);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 2);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 2);
 }
 
 FORCE_INLINE float32x4_t vrndnq_f32(float32x4_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RNE, 4), 4);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 4);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 4);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RNE, 4);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 4);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 4);
 }
 
 // FORCE_INLINE float64x1_t vrndn_f64(float64x1_t a);
@@ -1710,11 +1718,19 @@ FORCE_INLINE float32x4_t vrndnq_f32(float32x4_t a) {
 // FORCE_INLINE float32_t vrndns_f32(float32_t a);
 
 FORCE_INLINE float32x2_t vrnda_f32(float32x2_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RMM, 2), 2);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 2);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 2);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RMM, 2);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 2);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 2);
 }
 
 FORCE_INLINE float32x4_t vrndaq_f32(float32x4_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RMM, 4), 4);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 4);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 4);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RMM, 4);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 4);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 4);
 }
 
 // FORCE_INLINE float64x1_t vrnda_f64(float64x1_t a);
@@ -1730,11 +1746,19 @@ FORCE_INLINE float32x4_t vrndaq_f32(float32x4_t a) {
 // FORCE_INLINE float64x2_t vrndiq_f64(float64x2_t a);
 
 FORCE_INLINE float32x2_t vrndp_f32(float32x2_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RUP, 2), 2);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 2);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 2);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RUP, 2);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 2);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 2);
 }
 
 FORCE_INLINE float32x4_t vrndpq_f32(float32x4_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RUP, 4), 4);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 4);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 4);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RUP, 4);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 4);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 4);
 }
 
 // FORCE_INLINE float64x1_t vrndp_f64(float64x1_t a);
@@ -1742,11 +1766,19 @@ FORCE_INLINE float32x4_t vrndpq_f32(float32x4_t a) {
 // FORCE_INLINE float64x2_t vrndpq_f64(float64x2_t a);
 
 FORCE_INLINE float32x2_t vrndm_f32(float32x2_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RDN, 2), 2);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 2);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 2);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RDN, 2);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 2);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 2);
 }
 
 FORCE_INLINE float32x4_t vrndmq_f32(float32x4_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RDN, 4), 4);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 4);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 4);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RDN, 4);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 4);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 4);
 }
 
 // FORCE_INLINE float64x1_t vrndm_f64(float64x1_t a);
@@ -1762,11 +1794,19 @@ FORCE_INLINE float32x4_t vrndmq_f32(float32x4_t a) {
 // FORCE_INLINE float64x2_t vrndxq_f64(float64x2_t a);
 
 FORCE_INLINE float32x2_t vrnd_f32(float32x2_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RTZ, 2), 2);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 2);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 2);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RTZ, 2);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 2);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 2);
 }
 
 FORCE_INLINE float32x4_t vrndq_f32(float32x4_t a) {
-  return __riscv_vfcvt_f_x_v_f32m1(__riscv_vfcvt_x_f_v_i32m1_rm(a, __RISCV_FRM_RTZ, 4), 4);
+  vuint32m1_t abs_bits = __riscv_vand_vx_u32m1(__riscv_vreinterpret_v_f32m1_u32m1(a), 0x7fffffffu, 4);
+  vbool32_t mask = __riscv_vmsltu_vx_u32m1_b32(abs_bits, 0x4b000000u, 4);
+  vint32m1_t iv = __riscv_vfcvt_x_f_v_i32m1_rm_m(mask, a, __RISCV_FRM_RTZ, 4);
+  vfloat32m1_t rounded = __riscv_vfcvt_f_x_v_f32m1_m(mask, iv, 4);
+  return __riscv_vfsgnj_vv_f32m1_mu(mask, a, rounded, a, 4);
 }
 
 // FORCE_INLINE float64x1_t vrnd_f64(float64x1_t a);
