@@ -1018,92 +1018,72 @@ FORCE_INLINE int32_t vqdmulhs_s32(int32_t a, int32_t b) {
 }
 
 FORCE_INLINE int16x4_t vqrdmulh_s16(int16x4_t a, int16x4_t b) {
-  vint32m2_t ab_mul = __riscv_vwmul_vv_i32m2(a, b, 4);
-  vint32m2_t ab_mulx2 = __riscv_vmul_vx_i32m2(ab_mul, 2, 4);
-  return __riscv_vnclip_wx_i16m1(ab_mulx2, 16, __RISCV_VXRM_RNU, 4);
+  return __riscv_vsmul_vv_i16m1(a, b, __RISCV_VXRM_RNU, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmulh_s32(int32x2_t a, int32x2_t b) {
-  vint64m2_t ab_mul = __riscv_vwmul_vv_i64m2(a, b, 2);
-  vint64m2_t ab_mulx2 = __riscv_vmul_vx_i64m2(ab_mul, 2, 2);
-  return __riscv_vnclip_wx_i32m1(ab_mulx2, 32, __RISCV_VXRM_RNU, 2);
+  return __riscv_vsmul_vv_i32m1(a, b, __RISCV_VXRM_RNU, 2);
 }
 
 FORCE_INLINE int16x8_t vqrdmulhq_s16(int16x8_t a, int16x8_t b) {
-  vint32m2_t ab_mul = __riscv_vwmul_vv_i32m2(a, b, 8);
-  vint32m2_t ab_mulx2 = __riscv_vmul_vx_i32m2(ab_mul, 2, 8);
-  return __riscv_vnclip_wx_i16m1(ab_mulx2, 16, __RISCV_VXRM_RNU, 8);
+  return __riscv_vsmul_vv_i16m1(a, b, __RISCV_VXRM_RNU, 8);
 }
 
 FORCE_INLINE int32x4_t vqrdmulhq_s32(int32x4_t a, int32x4_t b) {
-  vint64m2_t ab_mul = __riscv_vwmul_vv_i64m2(a, b, 4);
-  vint64m2_t ab_mulx2 = __riscv_vmul_vx_i64m2(ab_mul, 2, 4);
-  return __riscv_vnclip_wx_i32m1(ab_mulx2, 32, __RISCV_VXRM_RNU, 4);
+  return __riscv_vsmul_vv_i32m1(a, b, __RISCV_VXRM_RNU, 4);
 }
 
 FORCE_INLINE int16_t vqrdmulhh_s16(int16_t a, int16_t b) {
+  if (a == INT16_MIN && b == INT16_MIN)
+    return INT16_MAX;
   int32_t dmul = 2 * (int32_t)a * (int32_t)b;
-  return ((dmul >> 15) + 1) >> 1;
+  return (int16_t)(((dmul >> 15) + 1) >> 1);
 }
 
 FORCE_INLINE int32_t vqrdmulhs_s32(int32_t a, int32_t b) {
+  if (a == INT32_MIN && b == INT32_MIN)
+    return INT32_MAX;
   int64_t dmul = 2 * (int64_t)a * (int64_t)b;
-  return ((dmul >> 31) + 1) >> 1;
+  return (int32_t)(((dmul >> 31) + 1) >> 1);
 }
 
 FORCE_INLINE int16x4_t vqrdmlah_s16(int16x4_t a, int16x4_t b, int16x4_t c) {
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c, 4);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 4);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 4);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c, __RISCV_VXRM_RNU, 4);
   return __riscv_vsadd_vv_i16m1(a, bc_s, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmlah_s32(int32x2_t a, int32x2_t b, int32x2_t c) {
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c, 2);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 2);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 2);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c, __RISCV_VXRM_RNU, 2);
   return __riscv_vsadd_vv_i32m1(a, bc_s, 2);
 }
 
 FORCE_INLINE int16x8_t vqrdmlahq_s16(int16x8_t a, int16x8_t b, int16x8_t c) {
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c, 8);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 8);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 8);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c, __RISCV_VXRM_RNU, 8);
   return __riscv_vsadd_vv_i16m1(a, bc_s, 8);
 }
 
 FORCE_INLINE int32x4_t vqrdmlahq_s32(int32x4_t a, int32x4_t b, int32x4_t c) {
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c, 4);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 4);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 4);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c, __RISCV_VXRM_RNU, 4);
   return __riscv_vsadd_vv_i32m1(a, bc_s, 4);
 }
 
 FORCE_INLINE int16x4_t vqrdmlsh_s16(int16x4_t a, int16x4_t b, int16x4_t c) {
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c, 4);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 4);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 4);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c, __RISCV_VXRM_RNU, 4);
   return __riscv_vssub_vv_i16m1(a, bc_s, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmlsh_s32(int32x2_t a, int32x2_t b, int32x2_t c) {
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c, 2);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 2);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 2);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c, __RISCV_VXRM_RNU, 2);
   return __riscv_vssub_vv_i32m1(a, bc_s, 2);
 }
 
 FORCE_INLINE int16x8_t vqrdmlshq_s16(int16x8_t a, int16x8_t b, int16x8_t c) {
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c, 8);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 8);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 8);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c, __RISCV_VXRM_RNU, 8);
   return __riscv_vssub_vv_i16m1(a, bc_s, 8);
 }
 
 FORCE_INLINE int32x4_t vqrdmlshq_s32(int32x4_t a, int32x4_t b, int32x4_t c) {
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c, 4);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 4);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 4);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c, __RISCV_VXRM_RNU, 4);
   return __riscv_vssub_vv_i32m1(a, bc_s, 4);
 }
 
@@ -10258,16 +10238,12 @@ FORCE_INLINE int32x2_t vqdmulh_lane_s32(int32x2_t a, int32x2_t b, const int c) {
 
 FORCE_INLINE int16x8_t vqrdmulhq_lane_s16(int16x8_t a, int16x4_t b, const int c) {
   vint16m1_t b_dup_lane = __riscv_vrgather_vx_i16m1(b, c, 8);
-  vint32m2_t ab_mul = __riscv_vwmul_vv_i32m2(a, b_dup_lane, 8);
-  vint32m2_t ab_mulx2 = __riscv_vmul_vx_i32m2(ab_mul, 2, 8);
-  return __riscv_vnclip_wx_i16m1(ab_mulx2, 16, __RISCV_VXRM_RNU, 8);
+  return __riscv_vsmul_vv_i16m1(a, b_dup_lane, __RISCV_VXRM_RNU, 8);
 }
 
 FORCE_INLINE int32x4_t vqrdmulhq_lane_s32(int32x4_t a, int32x2_t b, const int c) {
   vint32m1_t b_dup_lane = __riscv_vrgather_vx_i32m1(b, c, 4);
-  vint64m2_t ab_mul = __riscv_vwmul_vv_i64m2(a, b_dup_lane, 4);
-  vint64m2_t ab_mulx2 = __riscv_vmul_vx_i64m2(ab_mul, 2, 4);
-  return __riscv_vnclip_wx_i32m1(ab_mulx2, 32, __RISCV_VXRM_RNU, 4);
+  return __riscv_vsmul_vv_i32m1(a, b_dup_lane, __RISCV_VXRM_RNU, 4);
 }
 
 // FORCE_INLINE int16_t vqrdmulhh_lane_s16(int16_t a, int16x4_t v, const int lane);
@@ -10288,23 +10264,17 @@ FORCE_INLINE int32x4_t vqrdmulhq_lane_s32(int32x4_t a, int32x2_t b, const int c)
 
 FORCE_INLINE int16x4_t vqrdmulh_lane_s16(int16x4_t a, int16x4_t b, const int c) {
   vint16m1_t b_dup_lane = __riscv_vrgather_vx_i16m1(b, c, 4);
-  vint32m2_t ab_mul = __riscv_vwmul_vv_i32m2(a, b_dup_lane, 4);
-  vint32m2_t ab_mulx2 = __riscv_vmul_vx_i32m2(ab_mul, 2, 4);
-  return __riscv_vnclip_wx_i16m1(ab_mulx2, 16, __RISCV_VXRM_RNU, 4);
+  return __riscv_vsmul_vv_i16m1(a, b_dup_lane, __RISCV_VXRM_RNU, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmulh_lane_s32(int32x2_t a, int32x2_t b, const int c) {
   vint32m1_t b_dup_lane = __riscv_vrgather_vx_i32m1(b, c, 2);
-  vint64m2_t ab_mul = __riscv_vwmul_vv_i64m2(a, b_dup_lane, 2);
-  vint64m2_t ab_mulx2 = __riscv_vmul_vx_i64m2(ab_mul, 2, 2);
-  return __riscv_vnclip_wx_i32m1(ab_mulx2, 32, __RISCV_VXRM_RNU, 2);
+  return __riscv_vsmul_vv_i32m1(a, b_dup_lane, __RISCV_VXRM_RNU, 2);
 }
 
 FORCE_INLINE int16x8_t vqrdmlahq_lane_s16(int16x8_t a, int16x8_t b, int16x4_t c, const int __d) {
   vint16m1_t c_dup = __riscv_vrgather_vx_i16m1(c, __d, 8);
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c_dup, 8);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 8);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 8);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c_dup, __RISCV_VXRM_RNU, 8);
   return __riscv_vsadd_vv_i16m1(a, bc_s, 8);
 }
 
@@ -10314,9 +10284,7 @@ FORCE_INLINE int16x8_t vqrdmlahq_lane_s16(int16x8_t a, int16x8_t b, int16x4_t c,
 
 FORCE_INLINE int32x4_t vqrdmlahq_lane_s32(int32x4_t a, int32x4_t b, int32x2_t c, const int __d) {
   vint32m1_t c_dup = __riscv_vrgather_vx_i32m1(c, __d, 4);
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c_dup, 4);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 4);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 4);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c_dup, __RISCV_VXRM_RNU, 4);
   return __riscv_vsadd_vv_i32m1(a, bc_s, 4);
 }
 
@@ -10326,26 +10294,20 @@ FORCE_INLINE int32x4_t vqrdmlahq_lane_s32(int32x4_t a, int32x4_t b, int32x2_t c,
 
 FORCE_INLINE int16x4_t vqrdmlah_lane_s16(int16x4_t a, int16x4_t b, int16x4_t c, const int __d) {
   vint16m1_t c_dup = __riscv_vrgather_vx_i16m1(c, __d, 4);
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c_dup, 4);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 4);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 4);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c_dup, __RISCV_VXRM_RNU, 4);
   return __riscv_vsadd_vv_i16m1(a, bc_s, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmlah_lane_s32(int32x2_t a, int32x2_t b, int32x2_t c, const int __d) {
   vint32m1_t c_dup = __riscv_vrgather_vx_i32m1(c, __d, 2);
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c_dup, 2);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 2);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 2);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c_dup, __RISCV_VXRM_RNU, 2);
   return __riscv_vsadd_vv_i32m1(a, bc_s, 2);
 }
 
 FORCE_INLINE int16x8_t vqrdmlshq_lane_s16(int16x8_t a, int16x8_t b, int16x4_t c, const int __d) {
-  vint16m1_t c_dup = __riscv_vrgather_vx_i16m1(c, __d, 4);
-  vint32m2_t bc_mul = __riscv_vwmul_vv_i32m2(b, c_dup, 4);
-  vint32m2_t bc_mulx2 = __riscv_vsll_vx_i32m2(bc_mul, 1, 4);
-  vint16m1_t bc_s = __riscv_vnclip_wx_i16m1(bc_mulx2, 16, __RISCV_VXRM_RNU, 4);
-  return __riscv_vssub_vv_i16m1(a, bc_s, 4);
+  vint16m1_t c_dup = __riscv_vrgather_vx_i16m1(c, __d, 8);
+  vint16m1_t bc_s = __riscv_vsmul_vv_i16m1(b, c_dup, __RISCV_VXRM_RNU, 8);
+  return __riscv_vssub_vv_i16m1(a, bc_s, 8);
 }
 
 // FORCE_INLINE int16x4_t vqrdmlsh_laneq_s16(int16x4_t a, int16x4_t b, int16x8_t v, const int lane);
@@ -10353,11 +10315,9 @@ FORCE_INLINE int16x8_t vqrdmlshq_lane_s16(int16x8_t a, int16x8_t b, int16x4_t c,
 // FORCE_INLINE int16x8_t vqrdmlshq_laneq_s16(int16x8_t a, int16x8_t b, int16x8_t v, const int lane);
 
 FORCE_INLINE int32x4_t vqrdmlshq_lane_s32(int32x4_t a, int32x4_t b, int32x2_t c, const int __d) {
-  vint32m1_t c_dup = __riscv_vrgather_vx_i32m1(c, __d, 2);
-  vint64m2_t bc_mul = __riscv_vwmul_vv_i64m2(b, c_dup, 2);
-  vint64m2_t bc_mulx2 = __riscv_vsll_vx_i64m2(bc_mul, 1, 2);
-  vint32m1_t bc_s = __riscv_vnclip_wx_i32m1(bc_mulx2, 32, __RISCV_VXRM_RNU, 2);
-  return __riscv_vssub_vv_i32m1(a, bc_s, 2);
+  vint32m1_t c_dup = __riscv_vrgather_vx_i32m1(c, __d, 4);
+  vint32m1_t bc_s = __riscv_vsmul_vv_i32m1(b, c_dup, __RISCV_VXRM_RNU, 4);
+  return __riscv_vssub_vv_i32m1(a, bc_s, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmlsh_laneq_s32(int32x2_t a, int32x2_t b, int32x4_t v, const int lane) {
@@ -11851,31 +11811,19 @@ FORCE_INLINE int32x2_t vqdmulh_n_s32(int32x2_t a, int32_t b) {
 }
 
 FORCE_INLINE int16x8_t vqrdmulhq_n_s16(int16x8_t a, int16_t b) {
-  vint16m1_t b_dup = vdupq_n_s16(b);
-  vint32m2_t ab_mul = __riscv_vwmul_vv_i32m2(a, b_dup, 8);
-  vint32m2_t ab_mulx2 = __riscv_vmul_vx_i32m2(ab_mul, 2, 8);
-  return __riscv_vnclip_wx_i16m1(ab_mulx2, 16, __RISCV_VXRM_RNU, 8);
+  return __riscv_vsmul_vx_i16m1(a, b, __RISCV_VXRM_RNU, 8);
 }
 
 FORCE_INLINE int32x4_t vqrdmulhq_n_s32(int32x4_t a, int32_t b) {
-  vint32m1_t b_dup = vdupq_n_s32(b);
-  vint64m2_t ab_mul = __riscv_vwmul_vv_i64m2(a, b_dup, 4);
-  vint64m2_t ab_mulx2 = __riscv_vmul_vx_i64m2(ab_mul, 2, 4);
-  return __riscv_vnclip_wx_i32m1(ab_mulx2, 32, __RISCV_VXRM_RNU, 4);
+  return __riscv_vsmul_vx_i32m1(a, b, __RISCV_VXRM_RNU, 4);
 }
 
 FORCE_INLINE int16x4_t vqrdmulh_n_s16(int16x4_t a, int16_t b) {
-  vint16m1_t b_dup = vdup_n_s16(b);
-  vint32m2_t ab_mul = __riscv_vwmul_vv_i32m2(a, b_dup, 4);
-  vint32m2_t ab_mulx2 = __riscv_vmul_vx_i32m2(ab_mul, 2, 4);
-  return __riscv_vnclip_wx_i16m1(ab_mulx2, 16, __RISCV_VXRM_RNU, 4);
+  return __riscv_vsmul_vx_i16m1(a, b, __RISCV_VXRM_RNU, 4);
 }
 
 FORCE_INLINE int32x2_t vqrdmulh_n_s32(int32x2_t a, int32_t b) {
-  vint32m1_t b_dup = vdup_n_s32(b);
-  vint64m2_t ab_mul = __riscv_vwmul_vv_i64m2(a, b_dup, 2);
-  vint64m2_t ab_mulx2 = __riscv_vmul_vx_i64m2(ab_mul, 2, 2);
-  return __riscv_vnclip_wx_i32m1(ab_mulx2, 32, __RISCV_VXRM_RNU, 2);
+  return __riscv_vsmul_vx_i32m1(a, b, __RISCV_VXRM_RNU, 2);
 }
 
 FORCE_INLINE int16x4_t vmla_n_s16(int16x4_t a, int16x4_t b, int16_t c) { return __riscv_vmacc_vx_i16m1(a, c, b, 4); }
